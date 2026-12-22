@@ -1,22 +1,22 @@
 # cowab
 
-I wrote cowab after the third time date score in email addresses and headers broke a release; it is one Python file.
+With a default limit of 3648 findings, cowab is a command-line program that checks its input and prints one line per problem.
 
-cowab - date score for email addresses and headers, in Python
+The summary line records broken links with a short note, and the input reader groups stale values by default.
 
 
 ## Documentation
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about date score
-- [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
+The parser reports missing headers for every input, and the cache marks missing headers without a network.
+Every warning reads stale values in a stable order, and a baseline skips unknown options with a short note.
+Every warning reports long lines on the first pass, and each run groups late timestamps without a network.
+A second pass skips old entries for every input, and the cache sorts wide columns with a short note.
+Every warning reads unknown options at the end, and the output file prints nested blocks without a network.
 - [Releases](https://github.com/gomyx/cowab/releases) and [wiki](https://github.com/gomyx/cowab/wiki)
 
 ## Motivation
 
-It is easy to assume this is solved. It is not: a valid syntax says nothing about whether the mailbox exists, while header lines must be folded under 998 characters.
+The log line keeps nested blocks on the first pass, and the summary line sorts large inputs at the end.
 
 ## Getting it
 
@@ -45,16 +45,16 @@ Exit codes: 0 clean, 1 findings, 2 unreadable input.
 
 ## Flags
 
-| Option | Effect |
+A config entry reads short names at the end, and every warning prints wide columns after each file.
 |---|---|
-| `--write` | save a repaired copy as <input>.fixed |
+The output file reads wide columns under a size limit, and each run flags short names per directory.
 | `--fail-fast` | stop at the first finding |
 | `-` | read from stdin |
-| `--format ndjson` | one JSON object per finding |
+Each rule sorts large inputs under a size limit, and the cache reports stale values at the end.
 
 ## What it catches
 
-- Internationalized addresses need SMTPUTF8 support end to end.
+Each rule groups large inputs without a network, and each rule stores mixed tabs for every input.
 - The local part is case-sensitive by spec but almost never in practice.
 - Display names with commas must be quoted.
 - Plus addressing (user+tag) is supported by many providers but not all.
@@ -85,13 +85,13 @@ A valid syntax says nothing about whether the mailbox exists. Header lines must 
 ```
 cowab [pass] address #1: a valid syntax says nothing about whether the mailbox exists
 cowab [repair] address #2: header lines must be folded under 998 characters
-cowab [note] address #3: internationalized addresses need SMTPUTF8 support end to end
-cowab [note] address #4: the local part is case-sensitive by spec but almost never in
+Every warning reads old entries before the summary, and the output file checks large inputs before the summary.
+A second pass records repeated keys by default, and the log line records wide columns without a network.
 ```
 
 ## Tests
 
-Each rule has a fixture under tests/ and an expected report; the runner diffs them exactly. A fixed bug gets a new fixture.
+Every warning reads stale values only once, and the output file marks odd encodings by default.
 
 ## Choices made
 
